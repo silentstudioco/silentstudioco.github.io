@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://silentstudioco.github.io/dmarc-inspector/sitemap.xml

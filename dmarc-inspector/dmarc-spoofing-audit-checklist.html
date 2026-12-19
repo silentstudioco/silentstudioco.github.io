@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DMARC Spoofing & Alignment Security Audit Checklist | Silent Software</title>
+  <meta name="description" content="Practical checklist for MSP IT teams and email deliverability engineers to classify spoofing, misconfigured SaaS senders, and forwarded overrides in RFC 7489 DMARC aggregate reports.">
+  <link rel="canonical" href="https://silentstudioco.github.io/dmarc-inspector/dmarc-spoofing-audit-checklist.html">
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    .guide-wrap { max-width: 820px; margin: 24px auto; }
+    .guide-card { background: #ffffff; border: 1px solid #d8e0ea; border-radius: 8px; padding: 18px 20px; margin-bottom: 14px; }
+    .guide-card h2 { margin: 0 0 8px; font-size: 16px; color: #1e3a5f; }
+    .guide-card p { margin: 0; color: #334155; }
+    .cta-box { background: #1e3a5f; color: #ffffff; border-radius: 8px; padding: 18px 20px; margin-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .cta-box a { background: #ffffff; color: #1e3a5f; text-decoration: none; font-weight: 700; padding: 9px 14px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">DI</span>
+        <div>
+          <h1>DMARC Inspector</h1>
+          <p class="subtitle">Offline RFC 7489 Security Auditor by Silent Software</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-secondary" href="./index.html">Open Local Auditor</a>
+      </div>
+    </div>
+  </header>
+  <main class="container guide-wrap">
+    <h2>DMARC Spoofing & Alignment Security Audit Checklist</h2>
+    
+    <section class="guide-card">
+      <h2>1. Deduplicate Aggregate Reports First</h2>
+      <p>Mailboxes often receive repeated or overlapping rua attachments. Always deduplicate deterministically by (org_name, domain, report_id) so message volume and pass-rate percentages stay accurate.</p>
+    </section>
+    <section class="guide-card">
+      <h2>2. Separate Misconfigured Senders from Active Spoofing</h2>
+      <p>Not every DMARC failure is an attacker. When raw DKIM or SPF passes on a vendor domain but fails organizational alignment with Header From, classify it as MISCONFIGURED_SENDER and align the DKIM d= domain and Return-Path. When both raw DKIM and SPF fail without a forwarding override, treat it as LIKELY_SPOOFING.</p>
+    </section>
+    <section class="guide-card">
+      <h2>3. Promote Policy Safely from p=none to p=reject</h2>
+      <p>Before changing policy, inventory every legitimate mail stream, investigate failures, and review reports from a representative period. Stage changes and monitor delivery of legitimate mail; a high aggregate pass rate alone does not establish readiness.</p>
+    </section>
+    <div class="cta-box">
+      <div>
+        <strong>Ready to inspect your DMARC .xml, .xml.gz, or .zip archives locally?</strong>
+        <div>100% in-browser processing -> zero uploads, zero telemetry.</div>
+      </div>
+      <a href="./index.html">Launch DMARC Inspector</a>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Silent Software - Support: <a href="mailto:silentstudiopress@gmail.com">silentstudiopress@gmail.com</a></p>
+      <p><a href="./index.html">Back to Workspace</a></p>
+    </div>
+  </footer>
+</body>
+</html>

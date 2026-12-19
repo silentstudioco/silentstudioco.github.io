@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DMARC Inspector - Offline RFC 7489 XML/GZ/ZIP Security Auditor | Silent Software</title>
+  <meta name="description" content="100% local in-browser IETF RFC 7489 DMARC aggregate report (.xml, .xml.gz, .zip) security auditor, spoofing classifier, 5-sheet Excel .xlsx exporter, and A4 PDF summary tool. Zero server uploads.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">DI</span>
+        <div>
+          <h1>DMARC Inspector</h1>
+          <p class="subtitle">Offline RFC 7489 Security Auditor by Silent Software</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="tier-badge" class="badge badge-free">FREE MODE (up to 3 files)</span>
+        <button id="btn-open-license" class="btn btn-secondary" type="button">Activate PRO Key</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-banner" aria-label="Zero upload guarantee">
+      <div>
+        <h2>Audit DMARC Aggregate Reports Strictly Inside Your Browser</h2>
+        <p>Drop <code>.xml</code>, <code>.xml.gz</code>, or <code>.zip</code> rua archives below. Every byte is decompressed, deduplicated, classified for spoofing, and exported locally in memory -> zero uploads, zero telemetry, zero external requests.</p>
+      </div>
+      <div class="hero-cta">
+        <button id="btn-load-sample" class="btn btn-primary" type="button">Load RFC 7489 Sample Reports</button>
+      </div>
+    </section>
+
+    <section id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop DMARC files or click to browse">
+      <input id="file-input" type="file" multiple accept=".xml,.gz,.zip,application/xml,text/xml,application/gzip,application/zip" hidden>
+      <div class="dropzone-inner">
+        <p class="dropzone-title">Drop DMARC .xml, .xml.gz, or .zip archives here</p>
+        <p class="dropzone-hint">Or click to select files from disk. Streaming decompression enforces a strict 50 MB memory safety budget and blocks XML DOCTYPE/ENTITY declarations.</p>
+        <div class="dropzone-buttons">
+          <button id="btn-browse" class="btn btn-secondary" type="button">Choose Files</button>
+          <button id="btn-clear" class="btn btn-ghost" type="button" disabled>Clear Session</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="status-bar" class="status-bar hidden" role="status" aria-live="polite"></section>
+    <section id="error-panel" class="error-panel hidden" role="alert"></section>
+
+    <section id="results-section" class="hidden">
+      <div class="kpi-grid" id="kpi-grid"></div>
+
+      <div class="export-bar">
+        <div class="export-meta" id="export-meta"></div>
+        <div class="export-buttons">
+          <button id="btn-export-csv" class="btn btn-secondary" type="button">Export Sanitized .CSV</button>
+          <button id="btn-export-xlsx" class="btn btn-primary" type="button">Export 5-Sheet .XLSX (PRO)</button>
+          <button id="btn-export-pdf" class="btn btn-primary" type="button">Print A4 PDF Audit (PRO)</button>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="domains" role="tab" aria-selected="true" type="button">Domains Overview</button>
+        <button class="tab" data-tab="failures" role="tab" aria-selected="false" type="button">Failures &amp; Spoofing</button>
+        <button class="tab" data-tab="ips" role="tab" aria-selected="false" type="button">Source IPs</button>
+        <button class="tab" data-tab="raw" role="tab" aria-selected="false" type="button">Raw Records</button>
+      </div>
+
+      <div class="filter-bar">
+        <input id="search-filter" type="search" placeholder="Filter by domain, source IP, org, or classification..." aria-label="Filter records">
+        <select id="class-filter" aria-label="Filter by classification">
+          <option value="ALL">All Classifications</option>
+          <option value="LIKELY_SPOOFING">Likely Spoofing</option>
+          <option value="MISCONFIGURED_SENDER">Misconfigured Sender</option>
+          <option value="FORWARDED_OVERRIDE">Forwarded Override</option>
+          <option value="PASS_ALIGNED">Pass Aligned</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table id="data-table">
+          <thead id="table-head"></thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="guides-section">
+      <h3>Offline Guides &amp; Technical References</h3>
+      <div class="guide-links">
+        <a href="./dmarc-xml-to-excel.html">Convert DMARC XML / GZ / ZIP to Excel (.xlsx) Offline</a>
+        <a href="./dmarc-spoofing-audit-checklist.html">DMARC Spoofing &amp; Alignment Audit Checklist</a>
+        <a href="./rfc-7489-alignment-guide.html">IETF RFC 7489 SPF &amp; DKIM Alignment Reference</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Built by <strong>Silent Software</strong>. 100% local in-browser processing. Support: <a href="mailto:silentstudiopress@gmail.com">silentstudiopress@gmail.com</a></p>
+      <p>Standards: IETF RFC 7489 | RFC 1952 GZIP | PKWARE ZIP | OpenXML SpreadsheetML</p>
+    </div>
+  </footer>
+
+  <dialog id="license-dialog" class="dialog">
+    <form method="dialog" id="license-form" class="dialog-card">
+      <div class="dialog-header">
+        <h3>Activate Silent Software PRO License</h3>
+        <button id="btn-close-license" class="btn btn-ghost" type="button">Close</button>
+      </div>
+      <p class="dialog-copy">PRO removes the 3-file limit and adds 5-sheet Excel workbooks and printable A4 audit reports. Both plans cap each audit at 50 MiB of uncompressed data. Your key is verified offline.</p>
+      <label for="license-input" class="field-label">Offline License Key (SILENTP1...)</label>
+      <textarea id="license-input" rows="3" placeholder="SILENTP1.eyJwcm9kdWN0IjoiZG1hcmMtaW5zcGVjdG9yIi..." spellcheck="false"></textarea>
+      <div id="license-feedback" class="license-feedback"></div>
+      <div class="dialog-actions">
+        <button id="btn-verify-license" class="btn btn-primary" type="button">Verify &amp; Activate</button>
+        <button id="btn-clear-license" class="btn btn-ghost" type="button">Remove Saved Key</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
