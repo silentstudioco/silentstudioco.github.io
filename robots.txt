@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://silentstudioco.github.io/sitemap.xml
